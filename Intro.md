@@ -1,0 +1,15 @@
+- irises, incomes
+- generalizing
+- difficulty : noise
+- error rates
+- **generalizing** different from **memorizing**
+- test data different from train data
+- combination of features
+- test production or check validity
+- data matrix in a 2D Table
+- rows = samples
+- cols : features
+- X -> target y
+- unsupervised : no targets
+- **classification** : y discrete
+- **regression** : y continuous

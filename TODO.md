@@ -1,0 +1,5 @@
+- [ ] Créer des fonctions pour les plots.
+- [ ] Consigner les remarques de chaque exo dans une mindmap
+- [ ] Mettre les remarques en haut de chaque ipynb.
+- [ ] Forker le github de l'INRIA
+- [ ] Créer des jeux de données test pour régression linéaire et classification (friches et prix du foncier).
