@@ -70,3 +70,13 @@
 		errors = np.ravel	(true_values) - np.ravel	(predictions)
     	return np.mean(np.abs(errors))
 
+### Linear regression using scikit-learn
+* linear_regression.fit(data, target), .coef_[0], .intercept_
+* np.linspace(data.min(), data.max(), num=300)
+* scatterplot : en x et y, accepte les data frames, pas les series
+* type(data[feature_names]) -> Series, type(data[[feature_names]]) -> Data Frame
+* model_error = mean_squared_error(target, inferred_body_mass)
+* mean_absolute_error : The mean absolute error is more intuitive since it provides an error in the same unit as the one of the target.
+
+### Quizz
+- an array of shape (1,) and a number 
