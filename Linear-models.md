@@ -102,23 +102,32 @@ model, more features or kernel
 - use a "kernel" to have a locally-based decision function instead of a global linear decision function.
 
 ##### DecisionTreeRegressor
-model DecisionTreeRegressor
+- model `DecisionTreeRegressor`
 
 ##### Squared relationship, feature expansion
-we know that we have a cubic and squared relationship between data and target (because we generated the data).
-
-data_expanded = np.concatenate([data, data ** 2, data ** 3], axis=1)
-
-sklearn.preprocessing.PolynomialFeatures.
+- we know that we have a **cubic and squared relationship** between data and target (because we generated the data).
+- data_expanded = np.concatenate([data, data ** 2, data ** 3], axis=1)
+- sklearn.preprocessing.PolynomialFeatures.
 
 ##### Kernels
-kernel base for SVM  
-SVR(kernel="linear")  
-SVR(kernel="poly", degree=3)
-
-Then, it can learn a prediction function that computes non-linear interaction between samples for which we want to make a prediction and selected samples from the training set.
+* kernel base for SVM  
+* SVR(kernel="linear")  
+* SVR(kernel="poly", degree=3)
+* Then, it can learn a prediction function that computes **non-linear interaction** between samples for which we want to make a prediction and selected samples from the training set.
 
 ##### Kernel vs feature expansion
 - Kernel methods such as SVR are very efficient for small to medium datasets.
 - For larger datasets with n_samples >> 10_000, it is often computationally more efficient to perform explicit feature expansion using PolynomialFeatures or other non-linear transformers from scikit-learn such as KBinsDiscretizer or Nystroem.
+
+### Exercise 3
+* target *= 100
+* from sklearn.metrics import SCORERS
+* sorted(SCORERS.keys())
+* cv = cross_validate(model, data, target, scoring="neg_mean_absolute_error", return_estimator = True)
+* ax = df.plot.box()
+
+### Quizz
+* Higher dimension than 2
+* coef_ : array of shape (n_features,) or (n_targets, n_features)
+* intercept_ : float or array of shape (n_targets,)
 
