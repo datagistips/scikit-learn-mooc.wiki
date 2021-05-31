@@ -73,10 +73,52 @@
 ### Linear regression using scikit-learn
 * linear_regression.fit(data, target), .coef_[0], .intercept_
 * np.linspace(data.min(), data.max(), num=300)
-* scatterplot : en x et y, accepte les data frames, pas les series
 * type(data[feature_names]) -> Series, type(data[[feature_names]]) -> Data Frame
 * model_error = mean_squared_error(target, inferred_body_mass)
 * mean_absolute_error : The mean absolute error is more intuitive since it provides an error in the same unit as the one of the target.
 
 ### Quizz
 - an array of shape (1,) and a number 
+
+## Modeling non-linear features-target relationships
+### Exercise 02
+full_data = pd.DataFrame({"data": data, "target": target})
+_ = sns.scatterplot(data=full_data, x="data", y="target", color="black",
+                    alpha=0.5)
+plt.plot(data_range, data_predicted)
+
+- In scikit-learn, by convention data (also called X in the scikit-learn documentation) should be a 2D matrix of shape (n_samples, n_features). If data is a 1D vector, you need to reshape it into a matrix with a single column if the vector represents a feature or a single row if the vector represents a sample.
+
+### Linear regression for a non-linear features-target relationship
+#### Reshape
+non-linear feature engineering step
+data = data.reshape((-1, 1))
+
+#### 3 methods
+model, more features or kernel
+
+- choose a model that can natively deal with non-linearity,
+- engineer a richer set of features by including expert knowledge which can be directly used by a simple linear model, or
+- use a "kernel" to have a locally-based decision function instead of a global linear decision function.
+
+##### DecisionTreeRegressor
+model DecisionTreeRegressor
+
+##### Squared relationship, feature expansion
+we know that we have a cubic and squared relationship between data and target (because we generated the data).
+
+data_expanded = np.concatenate([data, data ** 2, data ** 3], axis=1)
+
+sklearn.preprocessing.PolynomialFeatures.
+
+##### Kernels
+kernel base for SVM  
+SVR(kernel="linear")  
+SVR(kernel="poly", degree=3)
+
+Then, it can learn a prediction function that computes non-linear interaction between samples for which we want to make a prediction and selected samples from the training set.
+
+##### Kernel vs feature expansion
+- Kernel methods such as SVR are very efficient for small to medium datasets.
+- For larger datasets with n_samples >> 10_000, it is often computationally more efficient to perform explicit feature expansion using PolynomialFeatures or other non-linear transformers from scikit-learn such as KBinsDiscretizer or Nystroem.
+
