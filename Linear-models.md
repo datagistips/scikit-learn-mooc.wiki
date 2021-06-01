@@ -191,3 +191,60 @@ Regularization makes the linear models more constraints and can augment underfit
 
 Fitting linear models that are **robust to outliers** is a complex issue that cannot be solved by simple regularization alone. Please refer to the scikit-learn documentation **robust regression** if you are interested.
 
+### Regularization of linear regression model
+#### Polynomial
+- We showed that one can use the PolynomialFeatures transformer to create additional features encoding non-linear interactions between features.
+
+        linear_regression = make_pipeline(PolynomialFeatures(degree=2),
+                                  LinearRegression())
+
+- training error << test error
+
+#### Create data frame
+    feature_names = model_first_fold[0].get_feature_names(
+    input_features=data.columns)
+    coefs = [est[-1].coef_ for est in cv_results["estimator"]]
+    weights_linear_regression = pd.DataFrame(coefs, columns=feature_names)
+
+#### Use Ridge
+    ridge = make_pipeline(PolynomialFeatures(degree=2),
+                      Ridge(alpha=100))
+
+    weights_ridge.plot.box(color=color, vert=False, figsize=(6, 16))
+    _ = plt.title("Ridge weights")
+
+- **magnitude of the weights shrunk towards zero**
+
+#### Scale
+- Have similar magnitude
+- If similar dispersions, same reg. strength
+- If two features as important and different data dispersion, if dispersion << weights boosted, if dispersion >> weights reduced
+- Forces weights to be closer
+- Rescaled data => easier to find optimal reg. param.
+
+> As a side note, some solvers based on gradient computation are expecting such rescaled data. Unscaled data will be detrimental when computing the optimal weights. Therefore, when working with a linear model and numerical data, it is generally good practice to scale the data.
+
+    ridge = make_pipeline(PolynomialFeatures(degree=2), StandardScaler(),
+                      Ridge(alpha=0.5))
+
+#### Fine tune
+- This testing set should be <> from the out-of-sample testing set that we used to evaluate our model
+
+        cv_results = cross_validate(ridge, data, target,
+                            cv=cv, scoring="neg_mean_squared_error",
+                            return_train_score=True,
+                            return_estimator=True, n_jobs=-1)
+
+- .cv_values_, .alpha_
+- Optimizing alpha
+
+        mse_alphas = [est[-1].cv_values_.mean(axis=0)
+              for est in cv_results["estimator"]]
+        cv_alphas = pd.DataFrame(mse_alphas, columns=alphas)
+
+#### Plot
+    cv_alphas.mean(axis=0).plot(marker="+")
+    plt.ylabel("Mean squared error\n (lower is better)")
+    plt.xlabel("alpha")
+    _ = plt.title("Error obtained by cross-validation")
+
