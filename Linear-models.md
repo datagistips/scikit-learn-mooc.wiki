@@ -1,4 +1,4 @@
-## MODULE OVERVIEW & INTUITIONSON LINEAR MODELS
+## MODULE OVERVIEW & INTUITIONS ON LINEAR MODELS
 - Linear models **parametrization**
 - Regression and classification
 - Fight overfitting using **regularization**
