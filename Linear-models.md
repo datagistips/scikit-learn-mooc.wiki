@@ -1,4 +1,4 @@
-## Overview
+## MODULE OVERVIEW & INTUITIONSON LINEAR MODELS
 - Linear models **parametrization**
 - Regression and classification
 - Fight overfitting using **regularization**
@@ -52,13 +52,13 @@
 - **they can overfit**
 
 ### Questions
-- Commment savoir si non séparable linéairement ?
+- Comment savoir si non séparable linéairement ?
 - Comment comparer les performances de régressions par rapport à arbres de décision, etc... pour classification ?
 
-## Quizz
+### Quizz
 - **Ridge** regression is a regularized version of traditional linear regression.
 
-## Linear regression
+## LINEAR REGRESSION
 - sns.scatterplot : full dataframe, target_name, feature_names
 - x=0 **y-intercept**
 
@@ -80,7 +80,7 @@
 ### Quizz
 - an array of shape (1,) and a number 
 
-## Modeling non-linear features-target relationships
+## MODELING NON-LINEAR FEATURES-TARGET RELATIONSHIPS
 ### Exercise 02
 full_data = pd.DataFrame({"data": data, "target": target})
 _ = sns.scatterplot(data=full_data, x="data", y="target", color="black",
@@ -130,4 +130,57 @@ model, more features or kernel
 * Higher dimension than 2
 * coef_ : array of shape (n_features,) or (n_targets, n_features)
 * intercept_ : float or array of shape (n_targets,)
+
+## REGULARIZATION IN LINEAR MODEL
+### Video
+#### Linear models vs dec. trees
+- goal : overfitting in linear
+- simpler than decision trees, overfit less
+
+#### Overfit and underfitting
+- underfit if n features << (< 10 features) or problem not linearly separable
+- overfit if **n_features >> n samples**
+- **feature eng.** or genomics, **natural n features >>**
+- many **uninformative features**, ex. owner birth. surrious correlation. non zero weight
+
+#### Methods for features
+- **automated feature selection : stat. analysis.** features not predictive
+- feature selection methods, alt. : **regularization**
+
+#### Ridge Regression
+- ridge regression Ridge, **alpha** (tuned) controls strength of the reg.
+- ridge reg. **pulls coefs towards 0**
+- if a coef for a given feature large and reduces training error. allowed to stay large by ridge 
+- **if not reducing training error, pull it towards zero**
+- **strength** of that effect. find which value of alpha
+- **use Ridge** instead of LinearRegression and tune alpha
+- alpha = 0 => LinearRegression
+
+#### Example with 5 data points
+- 5 training points, alpha 0, straight line, training at random, set small not representative, overfit if noisy
+- pick 5 other training data points, cross validation. resampling training set
+- **high variance (sensitive), no bias** (free to find the best fit for given training set)
+
+#### Alpha value
+- reg. => lower slope, lower variance, **putting some bias, some constraints**
+- alpha 0 : observe variance, alpha > 0 : best tradeoff slopes almost the same, **alpha >> : slope ~ 0 (underfitting, ignore the data)**
+- find the best trade off
+
+#### RidgeCV
+- gridSearchCV : positive quantity
+- best_parameters_ => best value of alpha
+- **RidgeCV** as fast as Ridge model : internal cross validation very efficient,** model.alpha_**
+
+#### LogisticRegression and C
+- **LogisticRegression(C=1)** (reg. by default)
+- High C value => opposite of alpha => weaker reg., Region of features, **proba class membership 0.5 will be larger, not very confident**
+- Small C value => strong reg, region smaller
+- High C Value : Data points that orient boundary close to boundary membership
+- **Small C value : More data points influence**
+
+#### Home messages
+- overfit if **n features >> n samples** and uninformative features
+- **uninformative : correlated to target by chance, if not reg. send large coefs to noisy features**
+- pull coefs towards 0
+- **alpha and C parameters**
 
