@@ -131,11 +131,16 @@ model, more features or kernel
 * coef_ : array of shape (n_features,) or (n_targets, n_features)
 * intercept_ : float or array of shape (n_targets,)
 
+----
+
 ## REGULARIZATION IN LINEAR MODEL
+
+> simpler, n_features, n_samples, overfit, underfit, reg. alpha, C, towards zero, low variance and high bias, constrain, class membership, boundary, feature selection method or reg., uninformative features, ridge, logisticRegression, ridgeCV and best trade off, penalized weights, high and low dispersion, pulling coef to zero if training error, if not the same, polynomial -> scaling -> ridgeCV
+
 ### Video
 #### Linear models vs dec. trees
-- goal : overfitting in linear
-- simpler than decision trees, overfit less
+- goal : reduce overfitting in linear
+- **simpler** than decision trees, overfit less
 
 #### Overfit and underfitting
 - underfit if n features << (< 10 features) or problem not linearly separable
