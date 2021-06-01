@@ -184,3 +184,10 @@ model, more features or kernel
 - pull coefs towards 0
 - **alpha and C parameters**
 
+### Quizz
+(...)
+
+Regularization makes the linear models more constraints and can augment underfitting rather than reduce it. **If the problem is not linearly separable, one should instead try to engineer new predictive features as we will explain later in this module**.
+
+Fitting linear models that are **robust to outliers** is a complex issue that cannot be solved by simple regularization alone. Please refer to the scikit-learn documentation **robust regression** if you are interested.
+
