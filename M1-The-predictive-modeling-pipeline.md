@@ -53,7 +53,7 @@ statistical performance = predictive performance = generalization performance
 
 ----
 
-# WIRKING WITH NUMERICAL DATA
+# WORKING WITH NUMERICAL DATA
 
 ```
 dtypes, unique, describe, train_test_split
