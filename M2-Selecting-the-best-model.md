@@ -1,15 +1,3 @@
-# EFFECT OF THE SAMPLE SIZE ON CROSS VALIDATION
-
-https://github.com/INRIA/scikit-learn-mooc/blob/master/notebooks/cross_validation_learning_curve.ipynb
-
-```
-learning_curve, sample size, plateau, Bayes error rate or irreducible rate
-```
-
-- if Bayes error rate, make model more complex.
-
-----
-
 # VIDEO OVERFITTING AND UNDERFITTING
 
 ```
@@ -21,63 +9,6 @@ size of data, underfit, overfit, noise, expressivity, degree polynomial, degrees
 - underfit : plenty of data, little noise
 - overfit : fit data seen, do not generalize
 - underfit : no noise but limited by their expressivity
-
-----
-
-# VALIDATION AND LEARNING CURVE
-
-https://github.com/INRIA/scikit-learn-mooc/blob/master/notebooks/cross_validation_validation_curve.ipynb
-
-```
-DecisionTreeRegressor, ShuffleSplit, overfit and memorized, validation curve, max_depth hyperparameter, plot sd + mean to see dispersion of score
-```
-
-- max_depth -> train error still > 0 so underfit, but best model so far
-- apply several models and check the best one
-
-----
-
-# VIDEO VALIDATION AND LEARNING CURVES
-
-```
-inductive bias, size of samples, complexity, noise, remaining prediction errors, sweet spots, thresholds in trees, more trees ~ more d° of freedoms, regularization
-```
-
-- Underfit : large training error, and large testing error. Training error pushes testing error
-- Overfit : small training error, large testing error.
-- Generalize : congrats (sweet spot)
-- Different models = different complexity and inductive bias.
-- Regularization : simplifies model by changing a parameter
-
-----
-
-# MAIN TAKE AWAY
-
-```
-systematic errors
-label noise, irreducible error
-```
-
-- overfitting : size, noise, high flexibility
-- underfitting : systematic errors, wrong model, does not capture the repeatable structure
-- minimize test error, best trade-off between overfitting for underfitting
-- if size increases, less overfitting, but maybe more underfitting
-- test error can remain high if variations of target variable not explained bu the features
-- label noise, irreducible  error
-
-----
-
-# EXERCISE M2.01
-
-```
-StandardScaler, SVC, RBF kernel, model.get_params().keys(), svc__gamma, np.logspace, validation_curve, learning_curve, standard deviation of training when adding samples
-```
-
-- SVM ~ Logistic Regression but with optimal weights different
-- kernel makes non linear
-- gamma controls under/over-fitting in support vector machine with an RBF kernel.
-- adding new samples in the dataset does not improve the testing scor
-- standard deviation of the training error is decreasing when adding more samples which is not a surprise.
 
 ----
 
@@ -153,6 +84,70 @@ scores = cross_val_score(regressor, data, target)
 
 ----
 
+# VIDEO COMPARING TRAIN AND TEST ERRORS
+
+```
+inductive bias, size of samples, complexity, noise, remaining prediction errors, sweet spots, thresholds in trees, more trees ~ more d° of freedoms, regularization
+```
+
+- Underfit : large training error, and large testing error. Training error pushes testing error
+- Overfit : small training error, large testing error.
+- Generalize : congrats (sweet spot)
+- Different models = different complexity and inductive bias.
+- Regularization : simplifies model by changing a parameter
+
+----
+# OVERFIT OVER GENERALIZATION UNDERFIT
+
+Vide
+
+----
+
+# EFFECT OF THE SAMPLE SIZE ON CROSS VALIDATION
+
+https://github.com/INRIA/scikit-learn-mooc/blob/master/notebooks/cross_validation_learning_curve.ipynb
+
+```
+learning_curve, sample size, plateau, Bayes error rate or irreducible rate
+```
+
+- if Bayes error rate, make model more complex.
+
+----
+
+# EXERCISE M2.01
+
+```
+StandardScaler, SVC, RBF kernel, model.get_params().keys(), svc__gamma, np.logspace, validation_curve, learning_curve, standard deviation of training when adding samples
+```
+
+- SVM ~ Logistic Regression but with optimal weights different
+- kernel makes non linear
+- gamma controls under/over-fitting in support vector machine with an RBF kernel.
+- adding new samples in the dataset does not improve the testing scor
+- standard deviation of the training error is decreasing when adding more samples which is not a surprise.
+
+----
+
+# BIAS VERSUS VARIANCE VIDEO
+
+Vide
+
+----
+
+# VALIDATION AND LEARNING CURVE
+
+https://github.com/INRIA/scikit-learn-mooc/blob/master/notebooks/cross_validation_validation_curve.ipynb
+
+```
+DecisionTreeRegressor, ShuffleSplit, overfit and memorized, validation curve, max_depth hyperparameter, plot sd + mean to see dispersion of score
+```
+
+- max_depth -> train error still > 0 so underfit, but best model so far
+- apply several models and check the best one
+
+----
+
 # WRAP UP QUIZZ
 
 wrapup-overfit_questions.ipynb
@@ -169,3 +164,19 @@ overfitting with small nb of neighbors, underfitting when 50%
 ```
 ## Balanced accuracy
 - The **balanced accuracy** in binary and multiclass classification problems to deal with imbalanced datasets. It is defined as the average of **recall** obtained on each class.
+
+----
+
+# MAIN TAKE AWAY
+
+```
+systematic errors
+label noise, irreducible error
+```
+
+- overfitting : size, noise, high flexibility
+- underfitting : systematic errors, wrong model, does not capture the repeatable structure
+- minimize test error, best trade-off between overfitting for underfitting
+- if size increases, less overfitting, but maybe more underfitting
+- test error can remain high if variations of target variable not explained bu the features
+- label noise, irreducible  error
