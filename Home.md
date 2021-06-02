@@ -1,6 +1,6 @@
 [scikit-learn-mooc (fork)](https://github.com/datagistips/scikit-learn-mooc/)  
 [Sommaire des notebooks](https://github.com/datagistips/scikit-learn-mooc/blob/master/index.md)  
-[Mind map (image)](.FUN-scikit-learn.png) [(source Freemind)](FUN-scikit-learn.mm)
+Mind map [(image)](.FUN-scikit-learn.png) [(source Freemind)](FUN-scikit-learn.mm)
 
 ### Notes
 [0 Intro](0-Intro)  
