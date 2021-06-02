@@ -1,9 +1,5 @@
-Repo (forked) : [scikit-learn-mooc](https://github.com/datagistips/scikit-learn-mooc/)
-
-### Notebooks
+- Repo (forked) : [scikit-learn-mooc](https://github.com/datagistips/scikit-learn-mooc/)
 - [Sommaire des notebooks](https://github.com/datagistips/scikit-learn-mooc/blob/master/index.md)
-
-### Mind maps
 - [Mind map (image)](.FUN-scikit-learn.png) [(source)](FUN-scikit-learn.mm)
 
 ### Notes
