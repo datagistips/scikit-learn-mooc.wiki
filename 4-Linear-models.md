@@ -253,3 +253,27 @@ Fitting linear models that are **robust to outliers** is a complex issue that ca
     plt.xlabel("alpha")
     _ = plt.title("Error obtained by cross-validation")
 
+----
+
+## LINER MODEL FOR CLASSIFICATION
+
+### Linear model for classification
+```
+set_index, loc[], reset_index
+```
+- Culmen length : proba close to 1 (via hist)
+- Decision function with proba 0.5
+- penalty none
+
+### Exercise M4.05
+- penalty l2, C
+- C strong, weak reg.
+- StandardScaler()
+- when weights for one var. 0, then perpendicular
+
+### Beyond linear separation in classification
+- make_moons, make_gaussian_quantiles
+- SVC Linear
+- augmengting features (feature expansion) or kernel
+- kernel radial basis function (RBF)
+- beware not training set, test set with cross validation
