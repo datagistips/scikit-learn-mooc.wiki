@@ -277,3 +277,15 @@ set_index, loc[], reset_index
 - augmengting features (feature expansion) or kernel
 - kernel radial basis function (RBF)
 - beware not training set, test set with cross validation
+
+----
+
+## WRAP UP
+
+### Notes
+- coefs.describe() pour voir le std
+
+### Questions
+- simpleimputer après standardscaler ?
+- n_jobs ?
+- tailles de tableaux différentes dans coef ?
