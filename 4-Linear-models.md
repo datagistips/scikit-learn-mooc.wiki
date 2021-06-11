@@ -289,3 +289,9 @@ set_index, loc[], reset_index
 - simpleimputer après standardscaler ?
 - n_jobs ?
 - tailles de tableaux différentes dans coef ?
+
+----
+## TAKE AWAY
+- scale the input features approximately to the same dynamic range;
+- reg. par. mist be fine tuned
+- if not linear, feature engineering in order to avoid underfitting
