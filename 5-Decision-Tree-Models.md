@@ -2,7 +2,7 @@
 - reg. and classif
 
 ## INTUITIONS ON TREE BASED MODELS
-- random forests, gradient boosting trees, best performing whhen tabular
+- random forests, gradient boosting trees, best performing when tabular
 - impact of the tree depth
 - dec. tree, have second var. after the first, hierarchical structure
 - leaf node = final nodes, split nodes, group nodes, root node
@@ -74,5 +74,4 @@
 - increase depth => increase partitions
 
 ### Exo
-- extrapolate
-- decision tree can only interpolate
+- extrapolate, decision tree can only interpolate
