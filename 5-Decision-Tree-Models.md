@@ -65,9 +65,14 @@
 
 ----
 ## DECISION TREE FOR REGRESSION
+
+### Decision tree for regression
 - non reg. OK it fits
 - dec. tree non parametric. they do not make assumptions about the way data is **distributed**, noes not have an **a priori** distribution
 - piece wise constant
 - prediction values are two constants. mean values of partitions
 - increase depth => increase partitions
 
+### Exo
+- extrapolate
+- decision tree can only interpolate
