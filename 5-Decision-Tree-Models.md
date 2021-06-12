@@ -8,7 +8,7 @@
 - leaf node = final nodes, split nodes, group nodes, root node
 - value of threshold ?
 
-## classif. trees
+### classif. trees
 - two subsets, partitioned
 - predict class proba not 1 because overlapping, count, divide by total on the left
 - hor. splits, vert. splits
@@ -75,3 +75,16 @@
 
 ### Exo
 - extrapolate, decision tree can only interpolate
+
+----
+## HYPERPARAMETERS
+### Importance of decision tree hyperparameters on generalization
+- max_depth, shallow, deep, model more expressive
+- some partitions only correct for outliers (noisy samples)
+- complexity of the tree, no guarantee symmetric, optimal performance growing some branches
+- left branch continues to grow with bigger max_depth. no split on right branch. left branch : feature #1. right branch : feature #0
+- min_samples_leaf, min_samples_split, max_leaf_nodes, min_impurity_decrease. min_samples_leaf 60 (node having at least 60 samples). 
+
+### Quizz
+- In case of overfitting, one needs to reduce the depth of the tree or stop the tree to grow.
+- Choose max_depth : maximize the score on a validation set with a cross-validation, with a grid-search for instance
