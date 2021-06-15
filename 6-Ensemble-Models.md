@@ -15,6 +15,7 @@
 - **uncorrelated errors**
 ### Bagging vs RandomForests
 - Any base model, specialised for dec. trees = Random Forests
+- **RF = bagged randomized dec. trees**
 - **Extra randomization** : at each split, a random subset of features => best split. Each split performing worse than the model for all features.
 - intentionnally reduce the performance. **More uncorrelation**
 ### Boosting
