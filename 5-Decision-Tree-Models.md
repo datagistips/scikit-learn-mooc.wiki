@@ -88,3 +88,8 @@
 ### Quizz
 - In case of overfitting, one needs to reduce the depth of the tree or stop the tree to grow.
 - Choose max_depth : maximize the score on a validation set with a cross-validation, with a grid-search for instance
+
+----
+
+## Wrap up
+- From the code shown above, optimized decision tree give an R² of ~0.7 in average while the logistic regression gave an average of ~0.72.
