@@ -1,3 +1,4 @@
+# Sujet : Cross validation with GridSearchCV
 > Maybe they process the same way but their objectives are different ?
 
 cross-validation is used to check the performance of a model. The grid-search adds a new purpose that is selecting the parameter leading to the best performance. The fact of adding a grid-search cross-validation into another cross-validation allows **making sure to always evaluate a model on some testing data that were never used to evaluate the hyperparameters**.
