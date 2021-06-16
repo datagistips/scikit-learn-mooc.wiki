@@ -62,3 +62,12 @@
 - **Shallow** : because progressive expressivity by adding models that correct the errors of the previous ones, and faster
 - Gradient Boosting > RF, but needs **hyperparameters**.
 - Robust on **tabular data**. Fast to train if hist. **XGBoost, LightGBM**.
+
+----
+## INTUITIONS
+
+### Introductory example to ensemble models¶
+- Without searching for optimal **hyperparameters**, the overall statistical performance of the bagging regressor
+- it gives a relatively good baseline with decent statistical performance without any parameter tuning.
+- bootstrap : bagging and random-forest
+- boosting : adaptive boosting and gradient-boosting.
