@@ -1,4 +1,4 @@
-## Overview
+## OVERVIEW
 - Gradient Boosting and Bagging and Random Forests
 ### Bagging
 - **Resampling Data Sets**, sampling with replacement. Preserve original training set size
