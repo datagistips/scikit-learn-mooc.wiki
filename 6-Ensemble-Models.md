@@ -133,16 +133,33 @@
 
 - ExtraTreesRegressor
 
-## Adaptive Boosting (AdaBoost)
-- However, we are making mistakes on previously well classified samples. Thus, we get the intuition that we should weight the predictions of each classifier differently, most probably by using the number of mistakes each classifier is making.
+----
 
-		ensemble_weight = [
-		    (target.shape[0] - len(misclassified_samples_idx)) / target.shape[0],
-		    (target.shape[0] - len(newly_misclassified_samples_idx)) / target.shape[0],
-		]
+## ENSEMBLE BASED ON BOOSTING
 
-- boosting <> bagging : here we never resample our dataset, we just assign different weights to the original dataset.
-- get the weights of samples
-- get the weights of learner
-- AdaBoost : first learner is the best
-- Adaboost not the most efficient. See gradient-boosting decision tree (GBDT) algorithm.
+### AdaBoost
+- sample_weight : more weight to some samples. Misclass : 1, Wellclass : 0
+- trust first classifier more than the second one
+- weight the pred. of each learner
+- different from bagging : never resample, just updating weights
+- weights to samples, weights to learners (ensemble weights f(misclassified proportion))
+- first classifier is the best
+- good for machinery, but not the best : see gradient-boosting decision tree (GBDT)
+
+### Exo
+- validation_curve
+- n_estimators
+- plt.errorbar
+- Too many est. detrimental
+
+### GDBT
+- instead of weights on samples, decision tree on residual errors of previous tree (hence gradient)
+- predicts the error made by previous learner, and not the target
+
+		y_pred_first_and_second_tree = (
+		    y_pred_first_tree + tree_residuals.predict([[data_max]])[0]
+		)
+
+- more trees for the other samples
+- RF and GDBT close results
+- GDBT fast algo because uses shallow trees
