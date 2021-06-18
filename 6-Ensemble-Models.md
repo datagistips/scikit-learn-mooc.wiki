@@ -71,3 +71,78 @@
 - it gives a relatively good baseline with decent statistical performance without any parameter tuning.
 - bootstrap : bagging and random-forest
 - boosting : adaptive boosting and gradient-boosting.
+
+----
+
+# ENSEMBLE METHOD USING BOOTSTRAPPING
+
+## Bagging
+- "Bagging" stands for Bootstrap AGGregatING
+- **bootstrap resampling** : with replacement, duplicated data points, same size as original data set
+- 3 bootstrap resamples
+- aggregating : feed input feature values
+- less likely to overfit
+- 100 trees, so smoother
+- alpha in viz of n trees vs avg and uncertainty
+- **Polynomial**
+- **minmax** -> polynomial -> Ridge
+
+		polynomial_regressor = make_pipeline(
+		    MinMaxScaler(),
+		    PolynomialFeatures(degree=4),
+		    Ridge(alpha=1e-10),
+		)
+
+- bootstrapping procedure is a **generic tool of statistics** and is not limited to build ensemble of machine learning models
+
+## Exo 1
+- RandomizedSearchCV :
+	- n_estimators
+	- max_samples
+	- max_features
+	- base_estimator__max_depth
+- **for bagging, hyperpar. not as important** as for single trees.
+
+## Random Forests
+- **Bagging : any regressor or classifier, RF : only dec. trees**
+- **Inject additional random°** to **decorrelate** pred. errors of individual trees.
+- Both :
+	- **bootstrapping samples**
+	- select **subset of features** at each node
+- OrdinalEncoder **naive** and OK for dec. trees and RF
+- **rare categories**, cross validation, only on validation : handle_unknown="use_encoded_value", unknown_value=-1, remainder = passtrough
+- Preproc -> Dec. tree
+- Preproc -> **Bagging(Dec. tree)** : better
+- **RF: no base estimator because only tree**.
+- RF > Bagged trees because of randomized selection of features and reduces overfitting
+### Hyperpar.
+- amount of randomness : **max_features**=0.5, if 1, then all
+- **RandomForestRegressor : no feature subsampling**
+- No max_features for RandomForestRegressor, RandomForestClassifier : **max_features=np.sqrt(n_features)**
+- if too much rand, then **underfit**.
+- too few : more **corr** of the pred. errors and **overfit**.
+- **max_features also for BaggingClassifier and BaggingRegressor** : agnostic, random feature subsampling happens before fitting model
+
+## Quizz
+- RF also over features
+- **RF : Resampling on features + samples at each node of the tree**
+
+> For your information, it is possible to build bagged ensembles of trees with split thresholds that are selected completely at random. These models are named:
+
+- ExtraTreesClassifier
+
+- ExtraTreesRegressor
+
+## Adaptive Boosting (AdaBoost)
+- However, we are making mistakes on previously well classified samples. Thus, we get the intuition that we should weight the predictions of each classifier differently, most probably by using the number of mistakes each classifier is making.
+
+		ensemble_weight = [
+		    (target.shape[0] - len(misclassified_samples_idx)) / target.shape[0],
+		    (target.shape[0] - len(newly_misclassified_samples_idx)) / target.shape[0],
+		]
+
+- boosting <> bagging : here we never resample our dataset, we just assign different weights to the original dataset.
+- get the weights of samples
+- get the weights of learner
+- AdaBoost : first learner is the best
+- Adaboost not the most efficient. See gradient-boosting decision tree (GBDT) algorithm.
